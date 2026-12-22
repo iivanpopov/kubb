@@ -1,0 +1,72 @@
+{
+  "name": "@iivanpopov/kubb",
+  "version": "0.1.0",
+  "description": "Opinionated Kubb v5 config helper and lightweight ofetch runtime client",
+  "keywords": [
+    "api-client",
+    "codegen",
+    "kubb",
+    "ofetch",
+    "openapi"
+  ],
+  "license": "ISC",
+  "author": "Ivan Popov <iivanpopov@proton.me>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iivanpopov/kubb.git"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "import": "./dist/client.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "fmt": "vp fmt",
+    "lint": "vp lint",
+    "check": "vp check",
+    "test": "vp test run",
+    "test:watch": "vp test watch",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm build",
+    "prepare": "lefthook install --reset-hooks-path"
+  },
+  "dependencies": {
+    "@kubb/adapter-oas": "^5.42.0",
+    "@kubb/plugin-client": "^6.9.2",
+    "@kubb/plugin-react-query": "^5.14.12",
+    "@kubb/plugin-ts": "^6.0.15",
+    "@kubb/plugin-valibot": "^0.4.17",
+    "ofetch": "^1.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "kubb": "^5.42.0",
+    "lefthook": "^2.3.3",
+    "typescript": "^7.1.2",
+    "vite-plus": "^1.11.1"
+  },
+  "peerDependencies": {
+    "kubb": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "kubb": {
+      "optional": true
+    }
+  },
+  "packageManager": "pnpm@11.20.0"
+}
