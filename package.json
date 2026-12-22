@@ -54,6 +54,8 @@
     "ofetch": "^1.5.1"
   },
   "devDependencies": {
+    "@iivanpopov/lefthook": "^0.1.0",
+    "@iivanpopov/oxfmt": "^0.1.0",
     "@types/node": "^26.6.12",
     "kubb": "^5.42.0",
     "lefthook": "^2.3.3",

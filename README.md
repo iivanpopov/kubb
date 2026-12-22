@@ -16,11 +16,11 @@ pnpm add -D kubb
 Create `kubb.config.ts` in the project root:
 
 ```ts
-import { defineConfig } from '@iivanpopov/kubb'
+import { defineConfig } from "@iivanpopov/kubb"
 
 export default defineConfig({
-  input: 'https://dummyjson.com/openapi.json',
-  include: [{ type: 'tag', pattern: 'Products' }],
+  input: "https://dummyjson.com/openapi.json",
+  include: [{ type: "tag", pattern: "Products" }],
   reactQuery: true,
 })
 ```
@@ -42,11 +42,11 @@ export default defineConfig({
 Import `@iivanpopov/kubb/client` in browser or server code. This entry point imports `ofetch` and excludes Kubb build packages.
 
 ```ts
-import { configureClient } from '@iivanpopov/kubb/client'
+import { configureClient } from "@iivanpopov/kubb/client"
 
 configureClient({
   baseURL: import.meta.env.VITE_API_URL,
-  credentials: 'include',
+  credentials: "include",
 })
 ```
 

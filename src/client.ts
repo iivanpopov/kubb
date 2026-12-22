@@ -1,6 +1,5 @@
-import type { FetchOptions, ResponseType } from 'ofetch'
-
-import { FetchError, ofetch } from 'ofetch'
+import type { FetchOptions, ResponseType } from "ofetch"
+import { FetchError, ofetch } from "ofetch"
 
 export type ClientFetchOptions = FetchOptions
 export type CreateClientGlobalOptions = Parameters<typeof ofetch.create>[1]
@@ -14,7 +13,7 @@ export interface DataShape {
 }
 
 export interface RequestConfig {
-  method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'HEAD' | 'OPTIONS'
+  method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE" | "HEAD" | "OPTIONS"
   url: string
   baseURL?: string
   path?: Record<string, unknown>
@@ -78,7 +77,7 @@ export type UnwrappedResult<TResponses, ThrowOnError extends boolean = true> = U
 >
 
 export type Unwrappable<T extends { data: unknown; error: unknown }> = Promise<T> & {
-  unwrap: () => Promise<Extract<T, { error: undefined }>['data']>
+  unwrap: () => Promise<Extract<T, { error: undefined }>["data"]>
 }
 
 export type ClientFn = <TResponses, ThrowOnError extends boolean = true>(
@@ -87,10 +86,10 @@ export type ClientFn = <TResponses, ThrowOnError extends boolean = true>(
 
 export type Options<T extends DataShape = DataShape, ThrowOnError extends boolean = true> = Omit<
   T,
-  'headers'
+  "headers"
 > & {
   baseURL?: string
-  headers?: HeadersInit | T['headers']
+  headers?: HeadersInit | T["headers"]
   signal?: AbortSignal
   timeout?: number
   retry?: number
@@ -126,7 +125,7 @@ export const withUnwrap = <T extends { data: unknown; error: unknown }>(
         ? result.error
         : new Error(getApiErrorMessage(result.error))
     }
-    return result.data as Extract<T, { error: undefined }>['data']
+    return result.data as Extract<T, { error: undefined }>["data"]
   }
   return unwrappable
 }
@@ -136,9 +135,9 @@ export const buildPath = (template: string, params?: Record<string, unknown>): s
   return template.replace(/\{([^}]+)\}/g, (_, key: string) => {
     const value = params[key]
     const serialized =
-      typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean'
+      typeof value === "string" || typeof value === "number" || typeof value === "boolean"
         ? String(value)
-        : ''
+        : ""
     return encodeURIComponent(serialized)
   })
 }
@@ -235,10 +234,10 @@ export const isApiError = (error: unknown): error is FetchError => error instanc
 export const getApiErrorStatus = (error: unknown): number | undefined =>
   isApiError(error) ? error.statusCode : undefined
 
-export const getApiErrorMessage = (error: unknown, fallback = 'Request failed'): string => {
+export const getApiErrorMessage = (error: unknown, fallback = "Request failed"): string => {
   if (isApiError(error)) {
     const data = error.data as { message?: unknown } | undefined
-    if (typeof data?.message === 'string' && data.message.length > 0) {
+    if (typeof data?.message === "string" && data.message.length > 0) {
       return data.message
     }
     if (error.statusMessage && error.statusMessage.length > 0) {
