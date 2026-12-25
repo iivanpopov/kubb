@@ -12,6 +12,25 @@ export interface DataShape {
   headers?: Record<string, unknown>
 }
 
+/**
+ * OpenAPI parameter serialization metadata emitted by `@kubb/plugin-client` whenever a parameter
+ * specifies `style`, `explode`, `allowReserved`, or `contentType`.
+ */
+export interface ParameterStyle {
+  style?: string
+  explode?: boolean
+  allowReserved?: boolean
+  contentType?: string
+}
+
+export interface ParameterStyles {
+  path?: Record<string, ParameterStyle>
+  query?: Record<string, ParameterStyle>
+  header?: Record<string, ParameterStyle>
+  cookie?: Record<string, ParameterStyle>
+  body?: Record<string, ParameterStyle>
+}
+
 export interface RequestConfig {
   method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE" | "HEAD" | "OPTIONS"
   url: string
@@ -22,6 +41,11 @@ export interface RequestConfig {
   headers?: HeadersInit | Record<string, unknown>
   cookies?: Record<string, unknown>
   contentType?: string | { request?: string; response?: string }
+  // `@kubb/plugin-client` emits `styles` whenever OpenAPI defines serialization
+  // metadata (e.g. Huma writes `explode: false` on query params by default,
+  // even for scalars). Accepted here so generated clients type-check cleanly;
+  // ofetch handles default request serialization.
+  styles?: ParameterStyles
   security?: unknown
   auth?: unknown
   signal?: AbortSignal
@@ -90,6 +114,8 @@ export type Options<T extends DataShape = DataShape, ThrowOnError extends boolea
 > & {
   baseURL?: string
   headers?: HeadersInit | T["headers"]
+  // See `RequestConfig.styles`: kept for type compatibility with generated operations.
+  styles?: ParameterStyles
   signal?: AbortSignal
   timeout?: number
   retry?: number
@@ -125,14 +151,14 @@ export const withUnwrap = <T extends { data: unknown; error: unknown }>(
         ? result.error
         : new Error(getApiErrorMessage(result.error))
     }
-    return result.data as Extract<T, { error: undefined }>["data"]
+    return result.data
   }
   return unwrappable
 }
 
 export const buildPath = (template: string, params?: Record<string, unknown>): string => {
   if (!params) return template
-  return template.replace(/\{([^}]+)\}/g, (_, key: string) => {
+  return template.replaceAll(/\{([^}]+)\}/g, (_, key: string) => {
     const value = params[key]
     const serialized =
       typeof value === "string" || typeof value === "number" || typeof value === "boolean"
@@ -178,33 +204,36 @@ const executeRequest = async <TResponses, ThrowOnError extends boolean = true>(
   if (config.throwOnError === false) {
     try {
       const response = await instance.raw<SuccessOf<TResponses>, ResponseType>(url, fetchOptions)
-      return {
+      const result: SuccessResult<SuccessOf<TResponses>> = {
         data: response._data as SuccessOf<TResponses>,
         error: undefined,
         status: response.status,
         headers: response.headers,
         response,
-      } as RequestResult<TResponses, ThrowOnError>
+      }
+      return result
     } catch (error) {
       const fetchError = isApiError(error) ? error : undefined
-      return {
+      const result: FailureResult<unknown> = {
         data: undefined,
         error,
         status: fetchError?.statusCode,
         headers: fetchError?.response?.headers,
         response: fetchError?.response,
-      } as RequestResult<TResponses, ThrowOnError>
+      }
+      return result as RequestResult<TResponses, ThrowOnError>
     }
   }
 
   const response = await instance.raw<SuccessOf<TResponses>, ResponseType>(url, fetchOptions)
-  return {
+  const result: SuccessResult<SuccessOf<TResponses>> = {
     data: response._data as SuccessOf<TResponses>,
     error: undefined,
     status: response.status,
     headers: response.headers,
     response,
-  } as RequestResult<TResponses, ThrowOnError>
+  }
+  return result
 }
 
 let defaultInstance = ofetch.create({ retry: 0 })

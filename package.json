@@ -1,6 +1,6 @@
 {
   "name": "@iivanpopov/kubb",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Opinionated Kubb v5 config helper and lightweight ofetch runtime client",
   "keywords": [
     "api-client",
@@ -56,6 +56,7 @@
   "devDependencies": {
     "@iivanpopov/lefthook": "^0.1.0",
     "@iivanpopov/oxfmt": "^0.1.0",
+    "@iivanpopov/oxlint": "^0.1.2",
     "@types/node": "^26.6.12",
     "kubb": "^5.42.0",
     "lefthook": "^2.3.3",

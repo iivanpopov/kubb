@@ -25,9 +25,16 @@ interface GetUserResponses {
 const createMockFetch = (
   handler: (url: string, init?: RequestInit) => Response | Promise<Response>,
 ) => {
-  const calls: { url: string; init?: RequestInit }[] = []
+  const calls: Array<{ url: string; init?: RequestInit }> = []
   const mockFetch = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
-    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url
+    let url: string
+    if (typeof input === "string") {
+      url = input
+    } else if (input instanceof URL) {
+      url = input.href
+    } else {
+      url = input.url
+    }
     calls.push({ url, init })
     return handler(url, init)
   }
@@ -46,10 +53,7 @@ it("createClient returns structured Kubb RequestResult and preserves configured 
     Response.json({ id: "1", name: "Alice" }, { status: 200 }),
   )
 
-  const apiClient = createClient(
-    { baseURL: "https://api.example.com" },
-    { fetch: mockFetch as typeof globalThis.fetch },
-  )
+  const apiClient = createClient({ baseURL: "https://api.example.com" }, { fetch: mockFetch })
 
   const result = await apiClient<GetUserResponses>({
     method: "GET",
@@ -61,7 +65,7 @@ it("createClient returns structured Kubb RequestResult and preserves configured 
   expect(result.status).toBe(200)
   expect(result.data).toEqual({ id: "1", name: "Alice" })
   expect(result.error).toBeUndefined()
-  expect(calls.length).toBe(1)
+  expect(calls).toHaveLength(1)
   expect(calls[0].url).toBe("https://api.example.com/users/1?include=roles")
 
   const unwrapped = await unwrapResult(
@@ -81,10 +85,7 @@ it("client supports throwOnError: false and error helpers normalize FetchError",
     Response.json({ message: "User not found" }, { status: 404, statusText: "Not Found" }),
   )
 
-  configureClient(
-    { baseURL: "https://api.example.com" },
-    { fetch: mockFetch as typeof globalThis.fetch },
-  )
+  configureClient({ baseURL: "https://api.example.com" }, { fetch: mockFetch })
 
   const result = await client<GetUserResponses, false>({
     method: "GET",
@@ -105,10 +106,7 @@ it("client throws FetchError by default on non-2xx responses", async () => {
     Response.json({ message: "Unauthorized" }, { status: 401, statusText: "Unauthorized" }),
   )
 
-  const apiClient = createClient(
-    { baseURL: "https://api.example.com" },
-    { fetch: mockFetch as typeof globalThis.fetch },
-  )
+  const apiClient = createClient({ baseURL: "https://api.example.com" }, { fetch: mockFetch })
 
   await expect(
     apiClient<GetUserResponses>({
@@ -116,7 +114,5 @@ it("client throws FetchError by default on non-2xx responses", async () => {
       url: "/users/{id}",
       path: { id: "1" },
     }),
-  ).rejects.toSatisfy((error: unknown) => {
-    return isApiError(error) && getApiErrorStatus(error) === 401
-  })
+  ).rejects.toSatisfy((error: unknown) => isApiError(error) && getApiErrorStatus(error) === 401)
 })
