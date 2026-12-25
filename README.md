@@ -1,6 +1,6 @@
 # @iivanpopov/kubb
 
-This package provides a Kubb v5 configuration helper (`defineConfig`), an `ofetch` runtime client (`@iivanpopov/kubb/client`), and the `kubb-client` agent skill.
+This package provides a Kubb v5 configuration helper (`defineConfig`), an `ofetch` runtime client (`@iivanpopov/kubb/client`), and the `iivanpopov-kubb` agent skill.
 
 ## Install
 
@@ -52,7 +52,7 @@ Runtime exports: `client`, `configureClient`, `createClient`, `buildPath`, `unwr
 
 ## Copy the Runtime Client with the Agent Skill
 
-Use the `kubb-client` skill if you want to own `client.ts` inside your project instead of importing `@iivanpopov/kubb/client`.
+Use the `iivanpopov-kubb` skill if you want to own `client.ts` inside your project instead of importing `@iivanpopov/kubb/client`.
 
 Install the skill:
 

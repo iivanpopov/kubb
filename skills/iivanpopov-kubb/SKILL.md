@@ -1,5 +1,5 @@
 ---
-name: kubb-client
+name: iivanpopov-kubb
 description: Inject the `@iivanpopov/kubb` ofetch runtime client (`client.ts`) directly into a project instead of importing `@iivanpopov/kubb/client`. Use when adding or updating a local Kubb API client file, migrating away from the packaged runtime client, or wiring `kubb.config.ts` `client.importPath` to project code.
 ---
 
