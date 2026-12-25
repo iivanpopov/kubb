@@ -48,8 +48,6 @@ configureClient({
 })
 ```
 
-`RequestConfig` and `Options` accept an optional `styles` field for compatibility with `@kubb/plugin-client` output. `ofetch` uses default request serialization.
-
 Runtime exports: `client`, `configureClient`, `createClient`, `buildPath`, `unwrapResult`, `withUnwrap`, `resolveThrowOnError`, `isApiError`, `getApiErrorStatus`, and `getApiErrorMessage`.
 
 ## Copy the Runtime Client with the Agent Skill
