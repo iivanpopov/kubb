@@ -1,5 +1,6 @@
 import type { AdapterOasOptions } from "@kubb/adapter-oas"
 import type { UserConfig } from "kubb"
+import { pluginSvelteQuery } from "@iivanpopov/kubb-svelte-query"
 import { adapterOas } from "@kubb/adapter-oas"
 import { pluginClient } from "@kubb/plugin-client"
 import { pluginReactQuery } from "@kubb/plugin-react-query"
@@ -17,6 +18,7 @@ export type ClientPluginOptions = DistributiveOmit<RawClientPluginOptions, "impo
   importPath?: string
 }
 export type ReactQueryPluginOptions = NonNullable<Parameters<typeof pluginReactQuery>[0]>
+export type SvelteQueryPluginOptions = NonNullable<Parameters<typeof pluginSvelteQuery>[0]>
 export type ValibotPluginOptions = NonNullable<Parameters<typeof pluginValibot>[0]>
 
 export interface DefineConfigOptions extends Omit<UserConfig, "adapter" | "output" | "plugins"> {
@@ -28,6 +30,7 @@ export interface DefineConfigOptions extends Omit<UserConfig, "adapter" | "outpu
   ts?: TsPluginOptions
   client?: ClientPluginOptions | false
   reactQuery?: boolean | ReactQueryPluginOptions
+  svelteQuery?: boolean | SvelteQueryPluginOptions
   valibot?: boolean | ValibotPluginOptions
   plugins?: UserConfig["plugins"]
 }
@@ -66,6 +69,7 @@ export const defineConfig = ({
   ts,
   client,
   reactQuery = false,
+  svelteQuery = false,
   valibot = false,
   plugins = [],
   ...rest
@@ -102,6 +106,17 @@ export const defineConfig = ({
         hooks: false,
         ...reactQueryOptions,
       } as ReactQueryPluginOptions),
+    )
+  }
+
+  if (svelteQuery) {
+    const svelteQueryOptions = typeof svelteQuery === "object" ? svelteQuery : {}
+    resolvedPlugins.push(
+      pluginSvelteQuery({
+        ...buildLayoutOptions(mode, "queries.ts", "queries"),
+        ...filters,
+        ...svelteQueryOptions,
+      } as SvelteQueryPluginOptions),
     )
   }
 

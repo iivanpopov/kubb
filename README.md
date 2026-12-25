@@ -25,15 +25,16 @@ export default defineConfig({
 
 ### Default Options
 
-| Option       | Default                                                       | Behavior                                                                                                        |
-| ------------ | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `output`     | `{ path: "./gen/api", clean: true, format: false }`           | Writes generated files to `./gen/api` and clears old output before each run.                                    |
-| `mode`       | `"file"`                                                      | Generates single files (`types.ts`, `client.ts`, `queries.ts`, `schemas.ts`). Accepts `"tag"` or `"directory"`. |
-| `ts`         | `asConst` enums                                               | Uses `PascalCase` enum names and `SCREAMING_SNAKE_CASE` keys.                                                   |
-| `client`     | `importPath: "@iivanpopov/kubb/client"`, `returnType: "data"` | Emits client functions that call `@iivanpopov/kubb/client` and unwrap response data.                            |
-| `reactQuery` | `false`                                                       | Set `true` or pass options to emit `*QueryOptions` and `*MutationOptions` with `hooks: false`.                  |
-| `valibot`    | `false`                                                       | Set `true` or pass options to emit Valibot schemas.                                                             |
-| `plugins`    | `[]`                                                          | Appends extra Kubb v5 plugins, such as `pluginSvelteQuery()` from `@iivanpopov/kubb-svelte-query`.              |
+| Option        | Default                                                       | Behavior                                                                                                        |
+| ------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `output`      | `{ path: "./gen/api", clean: true, format: false }`           | Writes generated files to `./gen/api` and clears old output before each run.                                    |
+| `mode`        | `"file"`                                                      | Generates single files (`types.ts`, `client.ts`, `queries.ts`, `schemas.ts`). Accepts `"tag"` or `"directory"`. |
+| `ts`          | `asConst` enums                                               | Uses `PascalCase` enum names and `SCREAMING_SNAKE_CASE` keys.                                                   |
+| `client`      | `importPath: "@iivanpopov/kubb/client"`, `returnType: "data"` | Emits client functions that call `@iivanpopov/kubb/client` and unwrap response data.                            |
+| `reactQuery`  | `false`                                                       | Set `true` or pass options to emit `*QueryOptions` and `*MutationOptions` with `hooks: false`.                  |
+| `svelteQuery` | `false`                                                       | Set `true` or pass options to emit `@tanstack/svelte-query` v6 option and key helpers.                          |
+| `valibot`     | `false`                                                       | Set `true` or pass options to emit Valibot schemas.                                                             |
+| `plugins`     | `[]`                                                          | Appends extra Kubb v5 plugins.                                                                                  |
 
 ## Configure the Runtime Client
 

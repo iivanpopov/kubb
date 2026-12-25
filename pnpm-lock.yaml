@@ -12,6 +12,9 @@ importers:
 
   .:
     dependencies:
+      '@iivanpopov/kubb-svelte-query':
+        specifier: ^0.2.0
+        version: 0.2.0(@kubb/parser-ts@5.42.0(@kubb/ast@5.42.0)(@kubb/core@5.42.0))(kubb@5.42.0(@scalar/openapi-types@0.9.10)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1)))(typescript@7.1.2)
       '@kubb/adapter-oas':
         specifier: ^5.42.0
         version: 5.42.0(@scalar/openapi-types@0.9.10)
@@ -98,6 +101,20 @@ packages:
   '@humanwhocodes/momoa@2.0.4':
     resolution: {integrity: sha512-RE815I4arJFtt+FVeU1Tgp9/Xvecacji8w/V6XtXsWWH/wz/eNkNbhb+ny/+PlVZjV0rxQpRSQKNKE3lcktHEA==}
     engines: {node: '>=10.10.0'}
+
+  '@iivanpopov/kubb-svelte-query@0.2.0':
+    resolution: {integrity: sha512-ZYQ0UO4CyWdotSG032KtmQ5ZUPYUWredyP1N5DF10O1ohPAJ2ctMbfWiJSwkWlAWNGIqowmBvDzW0XM9C6P/bA==}
+    peerDependencies:
+      '@tanstack/svelte-query': ^6.0.0
+      kubb: '>=5.19.0'
+      svelte: ^5.25.0
+    peerDependenciesMeta:
+      '@tanstack/svelte-query':
+        optional: true
+      kubb:
+        optional: true
+      svelte:
+        optional: true
 
   '@iivanpopov/lefthook@0.1.0':
     resolution: {integrity: sha512-1kBJp9QiGG85Oa6LnL27ZeE88PgPS75GTS7DtGKVyBgmhseQgpzHEYAoH4KooG4r+IxiC4VX/uxozk4PZeQqLg==}
@@ -1682,6 +1699,20 @@ snapshots:
   '@gunshi/plugin@0.37.3': {}
 
   '@humanwhocodes/momoa@2.0.4': {}
+
+  '@iivanpopov/kubb-svelte-query@0.2.0(@kubb/parser-ts@5.42.0(@kubb/ast@5.42.0)(@kubb/core@5.42.0))(kubb@5.42.0(@scalar/openapi-types@0.9.10)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1)))(typescript@7.1.2)':
+    dependencies:
+      '@kubb/ast': 5.42.0
+      '@kubb/kit': 5.42.0
+      '@kubb/plugin-ts': 6.0.15(@kubb/parser-ts@5.42.0(@kubb/ast@5.42.0)(@kubb/core@5.42.0))(typescript@7.1.2)
+      '@kubb/renderer-jsx': 5.42.0(@kubb/ast@5.42.0)
+    optionalDependencies:
+      kubb: 5.42.0(@scalar/openapi-types@0.9.10)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))
+    transitivePeerDependencies:
+      - '@kubb/parser-ts'
+      - '@typescript/typescript6'
+      - '@yuku-toolchain/wasm'
+      - typescript
 
   '@iivanpopov/lefthook@0.1.0(lefthook@2.3.3)':
     optionalDependencies:

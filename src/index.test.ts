@@ -21,10 +21,11 @@ it("defineConfig sets gen/api defaults, file layout mode, adapterOas, pluginTs, 
   expect(pluginNames).toContain("plugin-ts")
   expect(pluginNames).toContain("plugin-client")
   expect(pluginNames).not.toContain("plugin-react-query")
+  expect(pluginNames).not.toContain("plugin-svelte-query")
   expect(pluginNames).not.toContain("plugin-valibot")
 })
 
-it("defineConfig enables reactQuery and valibot presets and supports disabling client", () => {
+it("defineConfig enables reactQuery, svelteQuery, and valibot presets and supports disabling client", () => {
   const config = defineConfig({
     input: "./openapi.json",
     output: { path: "./gen/custom" },
@@ -32,6 +33,7 @@ it("defineConfig enables reactQuery and valibot presets and supports disabling c
     include: [{ type: "tag", pattern: "Products" }],
     client: false,
     reactQuery: true,
+    svelteQuery: true,
     valibot: true,
   })
 
@@ -45,5 +47,6 @@ it("defineConfig enables reactQuery and valibot presets and supports disabling c
   expect(pluginNames).toContain("plugin-ts")
   expect(pluginNames).not.toContain("plugin-client")
   expect(pluginNames).toContain("plugin-react-query")
+  expect(pluginNames).toContain("plugin-svelte-query")
   expect(pluginNames).toContain("plugin-valibot")
 })
