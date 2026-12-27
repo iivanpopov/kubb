@@ -9,6 +9,10 @@
     "ofetch",
     "openapi"
   ],
+  "homepage": "https://github.com/iivanpopov/kubb#readme",
+  "bugs": {
+    "url": "https://github.com/iivanpopov/kubb/issues"
+  },
   "license": "ISC",
   "author": "Ivan Popov <iivanpopov@proton.me>",
   "repository": {
